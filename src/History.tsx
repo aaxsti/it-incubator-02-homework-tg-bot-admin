@@ -1,0 +1,75 @@
+import { Fragment } from 'react'
+import type { Contact, HistoryPage } from './api'
+import { Icon } from './Icon'
+
+const time = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' })
+const date = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' })
+
+export function timestamp(iso: string) {
+  const value = new Date(iso)
+  return value.toDateString() === new Date().toDateString() ? time.format(value) : shortDate.format(value)
+}
+
+export function nameOf(person: Contact) {
+  return person.display_name?.trim() || (person.username ? '@' + person.username : String(person.chat_id))
+}
+
+export function label(person: Contact) {
+  return person.display_name?.trim() && person.username ? nameOf(person) + ' @' + person.username : nameOf(person)
+}
+
+export function Avatar({ person }: { person: Contact }) {
+  const initials = nameOf(person).replace(/^@/, '').split(/\s+/).slice(0, 2)
+    .map(word => Array.from(word)[0]).join('').toUpperCase()
+  return <span aria-hidden="true" className={'portrait tone-' + person.chat_id % 4}>{initials}</span>
+}
+
+export function History({ data, all, onPage }: {
+  data: HistoryPage
+  all: boolean
+  onPage: (page: number) => void
+}) {
+  const { page, total_pages } = data.pagination
+  if (!total_pages) return <div className="notice" role="status">
+    <Icon name="conversations" size={32} />Сообщений пока нет
+  </div>
+  let previous = ''
+  return <>
+    <section key={page} aria-label="Сообщения" className="feed">
+      <div className="thread">
+        {data.messages.map(message => {
+          const bot = message.role === 'assistant'
+          const sent = new Date(message.sent_at)
+          const day = date.format(sent)
+          const showDate = day !== previous
+          previous = day
+          return <Fragment key={message.id}>
+            {showDate && <div className="day"><Icon name="calendar" size={14} />{day}</div>}
+            <article className={bot ? 'chat chat-end' : 'chat chat-start'}>
+              <div className="chat-image">
+                {bot ? <span className="portrait robot"><Icon name="bot" /></span> : <Avatar person={message} />}
+              </div>
+              <div className="chat-header">
+                {bot ? (all ? 'Бот → ' + label(message) : 'Бот') : label(message)}
+              </div>
+              <div className="chat-bubble">
+                <p>{message.message_text}</p>
+                <time dateTime={message.sent_at} title={sent.toLocaleString('ru-RU')}>{time.format(sent)}</time>
+              </div>
+            </article>
+          </Fragment>
+        })}
+      </div>
+    </section>
+    <nav className="pages" aria-label="Страницы истории">
+      <button className="btn" aria-label="К более новым" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <Icon name="left" size={17} /><span>К более новым</span>
+      </button>
+      <span aria-live="polite">Страница {page} из {total_pages}</span>
+      <button className="btn" aria-label="К более старым" disabled={page >= total_pages} onClick={() => onPage(page + 1)}>
+        <span>К более старым</span><Icon name="right" size={17} />
+      </button>
+    </nav>
+  </>
+}
