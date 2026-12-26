@@ -6,7 +6,8 @@ React 19, Vite 7, TypeScript со строгой проверкой типов, 
 ## Запуск и проверка
 
 - `pnpm install --frozen-lockfile` устанавливает зависимости.
-- `pnpm dev` запускает Vite. По умолчанию запросы идут на локальный Supabase по адресу `http://127.0.0.1:54321/functions/v1`. Обе Edge Functions должны быть запущены в соседнем проекте.
+- Перед первым запуском скопируйте `.env.example` в `.env.local` и задайте `VITE_API_BASE_URL`. Для локального Supabase возьмите адрес Functions из вывода `supabase status` в соседнем проекте. Git игнорирует `.env.local`.
+- `pnpm dev` запускает Vite. Обе Edge Functions должны быть запущены в соседнем проекте. После изменения `.env.local` перезапустите Vite.
 - `pnpm test` запускает Vitest и Testing Library в jsdom.
 - `pnpm build` проверяет типы приложения и тестов, затем собирает сайт в `dist`.
 - `pnpm preview` показывает последнюю сборку. Чтобы проверить её локально, перед сборкой укажите локальный адрес API в `.env.local`.

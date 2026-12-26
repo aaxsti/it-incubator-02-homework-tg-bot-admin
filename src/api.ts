@@ -21,9 +21,6 @@ export interface HistoryPage {
   pagination: { page: number; page_size: number; total_messages: number; total_pages: number }
 }
 
-const base = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
-  ? 'http://127.0.0.1:54321/functions/v1' : '')).replace(/\/+$/, '')
-
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
@@ -49,6 +46,7 @@ function dialog(value: unknown): value is Dialog {
 }
 
 async function request(path: string, signal: AbortSignal): Promise<unknown> {
+  const base = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
   if (!base) throw new Error('Missing VITE_API_BASE_URL')
   const response = await fetch(base + path, { signal })
   if (!response.ok) throw new Error('HTTP ' + response.status)

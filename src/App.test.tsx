@@ -16,8 +16,9 @@ function historyPage(page: number, total: number, messages: unknown[]) {
   return { messages, pagination: { page, page_size: 5, total_messages: total, total_pages: Math.ceil(total / 5) } }
 }
 function respond(routes: Record<string, unknown>) {
+  vi.stubEnv('VITE_API_BASE_URL', '/api/')
   vi.stubGlobal('fetch', async (url: string) => {
-    const body = routes[url.split('/v1/')[1] ?? '']
+    const body = routes[url.slice('/api/'.length)]
     if (typeof body === 'function') return Response.json(body())
     return body instanceof Promise ? body : Response.json(body ?? {}, { status: body ? 200 : 500 })
   })
@@ -25,7 +26,17 @@ function respond(routes: Record<string, unknown>) {
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
   window.history.replaceState(null, '', '/')
+})
+
+it('показывает ошибку без адреса API и не отправляет запросы', async () => {
+  vi.stubEnv('VITE_API_BASE_URL', '')
+  const fetch = vi.fn().mockRejectedValue(new Error('Unexpected fetch'))
+  vi.stubGlobal('fetch', fetch)
+  render(<App />)
+  await within(screen.getByRole('main')).findByRole('alert')
+  expect(fetch).not.toHaveBeenCalled()
 })
 
 it('показывает общую ленту в порядке API и сохраняет диалог при переходе на старые страницы', async () => {
