@@ -13,7 +13,7 @@ function Failure({ retry }: { retry: () => void }) {
 }
 
 export function App() {
-  const { chatId, dialogs, history, select, refresh, setPage } = useHistory()
+  const { chatId, dialogs, history, select, refresh, retry, setPage } = useHistory()
   const drawer = useRef<HTMLDialogElement>(null)
   const [mobile, setMobile] = useState(() => window.matchMedia?.('(max-width: 760px)').matches ?? false)
   const contacts = dialogs.status === 'ready' ? dialogs.data : undefined
@@ -39,12 +39,21 @@ export function App() {
     }
   }, [])
 
+  const refreshLabel = 'Обновить диалоги и сообщения'
+  const refreshButton = (
+    <button className="btn refresh" aria-label={refreshLabel} title={refreshLabel} onClick={refresh}>
+      <Icon name="refresh" size={18} />
+    </button>
+  )
   const sidebar = (
     <div className="sidebar-content">
-      <Sidebar dialogs={contacts} selected={chatId} onClose={close}
+      <Sidebar dialogs={contacts} selected={chatId}
+        headerAction={mobile
+          ? <button className="btn mobile" aria-label="Закрыть список" onClick={close}><Icon name="close" /></button>
+          : refreshButton}
         onSelect={id => { select(id); close() }} />
       {dialogs.status === 'loading' && <div className="notice" role="status">Загрузка диалогов…</div>}
-      {dialogs.status === 'error' && <Failure retry={refresh} />}
+      {dialogs.status === 'error' && <Failure retry={retry} />}
     </div>
   )
   return <div className="workspace">
@@ -62,14 +71,12 @@ export function App() {
           {result && <small>{chatId !== null && current?.username && current.display_name
             ? '@' + current.username + ' · ' : ''}Сообщений: {result.pagination.total_messages}</small>}
         </div>
-        <button className="btn refresh" aria-label="Обновить" onClick={refresh}>
-          <Icon name="refresh" size={18} /><span>Обновить</span>
-        </button>
+        {mobile && refreshButton}
       </header>
       {history.status === 'loading' && <div className="notice" role="status">
         <span className="loading loading-spinner" />Загрузка сообщений…
       </div>}
-      {history.status === 'error' && <Failure retry={refresh} />}
+      {history.status === 'error' && <Failure retry={retry} />}
       {result && <History key={chatId} data={result} all={chatId === null} onPage={setPage} />}
     </main>
   </div>

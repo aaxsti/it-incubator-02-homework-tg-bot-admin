@@ -11,7 +11,7 @@ Container_Boundary(admin, "Админка истории чатов · React 19 
     Component(history, "Лента сообщений · History", "history.tsx", "Показывает все чаты или один диалог, группирует сообщения по дням и выводит пагинацию")
     Component(ui, "Общие элементы интерфейса", "history.tsx · icon.tsx", "Аватары, значки, имена собеседников и локальное время")
 
-    Component(state, "Состояние экрана · useHistory", "use-history.ts · React useState", "Хранит chatId, страницу и счётчик обновлений. При смене фильтра или обновлении возвращается на первую страницу")
+    Component(state, "Состояние экрана · useHistory", "use-history.ts · React useState", "Хранит chatId, страницу и счётчик обновлений. Выбор диалога и кнопка «Обновить» открывают первую страницу")
     Component(requests, "Состояние запросов · useRequest", "use-history.ts · useEffect / AbortController", "Два независимых запроса. Каждый хранит в памяти только последний результат и отменяет устаревшую загрузку")
     Component(api, "Клиент API", "api.ts · TypeScript / fetch", "Формирует URL из VITE_API_BASE_URL и параметров. Проверяет HTTP-статус, структуру JSON и пагинацию")
 }
@@ -32,9 +32,9 @@ Rel_D(api, dialogs, "GET /get-dialogs", "HTTPS / JSON")
 Rel_D(api, messages, "GET /get-messages\npage и необязательный chat_id", "HTTPS / JSON")
 
 note right of state
-  В URL хранится только фильтр chat_id.
-  Хук читает его при открытии и по popstate,
-  а при выборе диалога вызывает pushState.
+  Хук читает chat_id и page из URL при открытии
+  и по popstate. Выбор диалога и переход
+  по страницам записывает в историю через pushState.
 end note
 
 note right of requests

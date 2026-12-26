@@ -69,12 +69,18 @@ export function History({ data, all, onPage }: {
       </div>
     </section>
     <nav className="pages" aria-label="Страницы истории">
-      <button className="btn" aria-label="К более новым" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-        <Icon name="left" size={17} /><span>К более новым</span>
+      <button className="btn" aria-label="На первую страницу" title="На первую страницу"
+        disabled={page <= 1} onClick={() => onPage(1)}>
+        <Icon name="first" />
       </button>
-      <span aria-live="polite">Страница {page} из {total_pages}</span>
-      <button className="btn" aria-label="К более старым" disabled={page >= total_pages} onClick={() => onPage(page + 1)}>
-        <span>К более старым</span><Icon name="right" size={17} />
+      <button className="btn" aria-label="К более новым" title="К более новым"
+        disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <Icon name="left" />
+      </button>
+      <span aria-live="polite">{page} из {total_pages}</span>
+      <button className="btn" aria-label="К более старым" title="К более старым"
+        disabled={page >= total_pages} onClick={() => onPage(page + 1)}>
+        <Icon name="right" />
       </button>
     </nav>
   </>

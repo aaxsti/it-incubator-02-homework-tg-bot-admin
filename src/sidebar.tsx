@@ -1,18 +1,19 @@
+import type { ReactNode } from 'react'
 import type { Dialog } from './api'
 import { Avatar, dialogName, timestamp } from './history'
 import { Icon } from './icon'
 
-export function Sidebar({ dialogs, selected, onSelect, onClose }: {
+export function Sidebar({ dialogs, selected, onSelect, headerAction }: {
   dialogs?: Dialog[]
   selected: number | null
   onSelect: (id: number | null) => void
-  onClose: () => void
+  headerAction: ReactNode
 }) {
   return <>
     <header className="brand">
       <span className="logo"><Icon name="plane" size={23} /></span>
       <div>Telegram-бот<small>История переписки</small></div>
-      <button className="btn mobile" aria-label="Закрыть список" onClick={onClose}><Icon name="close" /></button>
+      {headerAction}
     </header>
     <nav className="list" aria-label="Диалоги">
       <button className="contact all" aria-current={selected === null} onClick={() => onSelect(null)}>

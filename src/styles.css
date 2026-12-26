@@ -102,7 +102,8 @@ small {
 }
 .btn:hover { background: #f3f7fe; border-color: #bbcef2; }
 .btn:disabled { color: #96a1b3; background: #f7f9fc; border-color: #edf0f5; }
-.btn.refresh { color: var(--blue); }
+.btn.refresh { color: var(--blue); width: 40px; height: 40px; padding: 0; }
+.brand .btn { margin-left: auto; }
 .btn.mobile { display: none; }
 .feed, main > .notice {
   flex: 1;
@@ -157,7 +158,9 @@ small {
 .chat-bubble p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-bubble time { display: block; text-align: right; margin-top: 4px; font-size: 11px; color: var(--muted); }
 .chat-end time { color: #e3edff; }
-.pages { justify-content: space-between; border-top: 1px solid var(--line); min-height: 74px; font-size: 14px; font-weight: 500; }
+.pages { justify-content: center; border-top: 1px solid var(--line); min-height: 74px; font-size: 14px; font-weight: 500; }
+.pages .btn { width: 40px; height: 40px; padding: 0; }
+.pages span { font-variant-numeric: tabular-nums; }
 .notice { display: grid; justify-items: center; align-content: center; gap: 12px; color: var(--muted); text-align: center; padding: 24px; }
 .notice svg { color: var(--blue); }
 .sidebar .list:has(+ .notice) { flex-shrink: 0; }
@@ -175,10 +178,8 @@ small {
   }
   .sidebar::backdrop { background: #13274859; }
   .brand, .toolbar, .pages { padding-inline: 14px; gap: 10px; }
-  .brand .mobile { margin-left: auto; }
   h1 { font-size: 17px; }
-  .btn.mobile, .refresh, .pages .btn { display: inline-flex; width: 40px; height: 40px; padding: 0; }
-  .refresh span, .pages button span { display: none; }
+  .btn.mobile { display: inline-flex; width: 40px; height: 40px; padding: 0; }
   .thread { padding: 16px 12px; }
   .chat { column-gap: 6px; }
   .chat .chat-bubble { max-width: 94%; font-size: 14px; padding: 10px 12px 6px; }

@@ -3,6 +3,7 @@ const paths = {
   conversations: 'M14 13a2 2 0 0 1-2 2H7l-5 4V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z M18 8h2a2 2 0 0 1 2 2v11l-4-3h-7',
   bot: 'M12 7V3H9 M6 7h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2 M2 12v3m20-3v3M9 12v2m6-2v2',
   refresh: 'M20 10a8.2 8.2 0 1 0-.6 6 M20 4v6h-6',
+  first: 'M6 6v12 M18 6l-6 6 6 6',
   left: 'm14.5 6-6 6 6 6',
   right: 'm9.5 6 6 6-6 6',
   menu: 'M3 6h18M3 12h18M3 18h18',
