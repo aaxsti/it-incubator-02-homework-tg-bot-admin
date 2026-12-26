@@ -32,5 +32,3 @@ React 19, Vite 7, TypeScript со строгой проверкой типов, 
 3. Проверьте значение `VITE_API_BASE_URL` в Render. Если Render запросит адрес, укажите `https://<project-ref>.supabase.co/functions/v1`. Нажмите **Deploy Blueprint**.
 
 Адрес API хранится в Render (`sync: false`). После его смены пересоберите сайт. Значения `VITE_` видны в браузере.
-
-Откройте [админку на Render](https://telegram-history-admin.onrender.com/), проверьте ответы `get-dialogs` и `get-messages` в Network, отсутствие ошибок в консоли и перезагрузку ссылки с `chat_id`.
