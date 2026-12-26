@@ -8,8 +8,7 @@ React 19, Vite 7, TypeScript со строгой проверкой типов, 
 - `pnpm install --frozen-lockfile` устанавливает зависимости.
 - Перед первым запуском скопируйте `.env.example` в `.env.local` и задайте `VITE_API_BASE_URL`. Для локального Supabase возьмите адрес Functions из вывода `supabase status` в соседнем проекте. Git игнорирует `.env.local`.
 - `pnpm dev` запускает Vite. Обе Edge Functions должны быть запущены в соседнем проекте. После изменения `.env.local` перезапустите Vite.
-- `pnpm test` запускает Vitest и Testing Library в jsdom.
-- `pnpm build` проверяет типы приложения и тестов, затем собирает сайт в `dist`.
+- `pnpm build` проверяет типы приложения, затем собирает сайт в `dist`.
 - `pnpm preview` показывает последнюю сборку. Чтобы проверить её локально, перед сборкой укажите локальный адрес API в `.env.local`.
 
 ## Код
@@ -19,7 +18,7 @@ React 19, Vite 7, TypeScript со строгой проверкой типов, 
 - `src/main.tsx` монтирует `app.tsx`. В нём находятся компоновка, мобильная панель и независимые состояния загрузки и ошибок.
 - `src/api.ts` содержит типы, HTTP-запросы и проверку ответов. Компоненты получают данные через `src/use-history.ts`. При смене фильтра или страницы хук отменяет предыдущий запрос.
 - `src/sidebar.tsx` показывает диалоги в порядке API. `src/history.tsx` выводит сообщения, локальное время и пагинацию. Стили находятся в `src/styles.css`, значки в `src/icon.tsx`.
-- `src/app.test.tsx` проверяет работу экрана с ответами по [контракту API бэкенда](https://github.com/aaxsti/it-incubator-02-homework-tg-bot/blob/week4/docs/api/admin-api.md). При соседних репозиториях доступна [локальная копия](../it-incubator-02-homework-tg-bot/docs/api/admin-api.md).
+- [Контракт API бэкенда](https://github.com/aaxsti/it-incubator-02-homework-tg-bot/blob/week4/docs/api/admin-api.md). При соседних репозиториях доступна [локальная копия](../it-incubator-02-homework-tg-bot/docs/api/admin-api.md).
 - [Требования и критерии приёмки](docs/specs/admin-chat-history.md). В URL сохраняется только фильтр `?chat_id=123`. Номер страницы хранится в памяти. Обновление заново запрашивает обе панели с первой страницы текущего фильтра.
 
 ## Render Static Site
