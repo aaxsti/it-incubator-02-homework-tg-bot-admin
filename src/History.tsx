@@ -11,12 +11,18 @@ export function timestamp(iso: string) {
   return value.toDateString() === new Date().toDateString() ? time.format(value) : shortDate.format(value)
 }
 
-export function nameOf(person: Contact) {
+function nameOf(person: Contact) {
   return person.display_name?.trim() || (person.username ? '@' + person.username : String(person.chat_id))
 }
 
-export function label(person: Contact) {
-  return person.display_name?.trim() && person.username ? nameOf(person) + ' @' + person.username : nameOf(person)
+export function dialogName(person: Contact) {
+  const name = nameOf(person)
+  return person.display_name?.trim() && !person.username ? name + ' · ' + person.chat_id : name
+}
+
+function label(person: Contact, all: boolean) {
+  if (person.display_name?.trim() && person.username) return nameOf(person) + ' @' + person.username
+  return all ? dialogName(person) : nameOf(person)
 }
 
 export function Avatar({ person }: { person: Contact }) {
@@ -51,7 +57,7 @@ export function History({ data, all, onPage }: {
                 {bot ? <span className="portrait robot"><Icon name="bot" /></span> : <Avatar person={message} />}
               </div>
               <div className="chat-header">
-                {bot ? (all ? 'Бот → ' + label(message) : 'Бот') : label(message)}
+                {bot && !all ? 'Бот' : (bot ? 'Бот → ' : '') + label(message, all)}
               </div>
               <div className="chat-bubble">
                 <p>{message.message_text}</p>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { History, nameOf } from './History'
+import { History, dialogName } from './History'
 import { Sidebar } from './Sidebar'
 import { Icon } from './Icon'
 import { useHistory } from './useHistory'
@@ -19,7 +19,7 @@ export function App() {
   const contacts = dialogs.status === 'ready' ? dialogs.data : undefined
   const result = history.status === 'ready' ? history.data : undefined
   const current = contacts?.find(person => person.chat_id === chatId) ?? result?.messages[0]
-  const title = chatId === null ? 'Все диалоги' : current ? nameOf(current) : String(chatId)
+  const title = chatId === null ? 'Все диалоги' : current ? dialogName(current) : String(chatId)
 
   function close() {
     if (drawer.current?.open) drawer.current.close()

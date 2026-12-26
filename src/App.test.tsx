@@ -63,6 +63,25 @@ it('показывает общую ленту в порядке API и сохр
   expect(location.search).toBe('?chat_id=42')
 })
 
+it('различает одноимённые диалоги без username в сообщениях пользователя и бота', async () => {
+  const first = { ...person, username: null }
+  const second = { ...first, chat_id: 81 }
+  respond({
+    'get-dialogs': { dialogs: [
+      { ...second, last_message: message(2, second, 'assistant') },
+      { ...first, last_message: message(1, first) },
+    ] },
+    'get-messages?page=1': historyPage(1, 2, [message(1, first), message(2, second, 'assistant')]),
+  })
+  render(<App />)
+  const feed = within(screen.getByRole('main'))
+  await feed.findByText('Текст 2')
+  expect(feed.getByText('Анна · 42')).toBeTruthy()
+  expect(feed.getByText('Бот → Анна · 81')).toBeTruthy()
+  expect(await screen.findByRole('button', { name: /Анна · 81/ })).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Анна · 42/ })).toBeTruthy()
+})
+
 it('открывает ссылку на диалог, исправляет вышедшую за пределы страницу и обрабатывает Назад', async () => {
   window.history.replaceState(null, '', '/?chat_id=81&page=2')
   let total = 6

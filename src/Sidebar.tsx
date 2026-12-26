@@ -1,5 +1,5 @@
 import type { Dialog } from './api'
-import { Avatar, nameOf, timestamp } from './History'
+import { Avatar, dialogName, timestamp } from './History'
 import { Icon } from './Icon'
 
 export function Sidebar({ dialogs, selected, onSelect, onClose }: {
@@ -25,7 +25,7 @@ export function Sidebar({ dialogs, selected, onSelect, onClose }: {
           onClick={() => onSelect(person.chat_id)}>
           <Avatar person={person} />
           <span className="details">
-            <strong>{nameOf(person)}</strong>
+            <strong>{dialogName(person)}</strong>
             {person.display_name && person.username && <span className="username">@{person.username}</span>}
             <span className="preview">{last.role === 'assistant' && 'Бот: '}{last.message_text}</span>
           </span>
