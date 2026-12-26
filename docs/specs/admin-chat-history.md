@@ -9,7 +9,7 @@ answers:
   - как листаются сообщения
   - что показывает админка при пустых данных и ошибках
   - по каким критериям приёмки проверяется админка
-related: [05-message-log.md]
+related: [../../../it-incubator-02-homework-tg-bot/docs/specs/05-message-log.md]
 last_reviewed: 2026-12-20
 ---
 # ТЗ: админка бота - история переписки
@@ -20,7 +20,7 @@ last_reviewed: 2026-12-20
  
 ## 1. Исходное состояние (AS IS)
  
-- Бот запоминает всю переписку (см. [журнал переписки](05-message-log.md)).
+- Бот запоминает всю переписку (см. [журнал переписки](https://github.com/aaxsti/it-incubator-02-homework-tg-bot/blob/week4/docs/specs/05-message-log.md)).
 - Посмотреть её можно только напрямую в базе данных.
  
 ## 2. Бизнес-цель (TO BE)
