@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import type { Contact, HistoryPage } from './api'
 import { Icon } from './icon'
 
@@ -31,6 +31,18 @@ export function Avatar({ person }: { person: Contact }) {
   return <span aria-hidden="true" className={'portrait tone-' + person.chat_id % 4}>{initials}</span>
 }
 
+function BotPhoto({ url, text }: { url: string; text: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <p>{text}</p>
+  return <img src={url} alt="Фото собаки" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+}
+
+function messageContent(text: string, bot: boolean) {
+  const url = bot && /^\[фото\] (https:\/\/\S+)$/i.exec(text)?.[1]
+  if (url && URL.canParse(url)) return <BotPhoto key={url} url={url} text={text} />
+  return <p>{text}</p>
+}
+
 export function History({ data, all, onPage }: {
   data: HistoryPage
   all: boolean
@@ -60,7 +72,7 @@ export function History({ data, all, onPage }: {
                 {bot && !all ? 'Бот' : (bot ? 'Бот → ' : '') + label(message, all)}
               </div>
               <div className="chat-bubble">
-                <p>{message.message_text}</p>
+                {messageContent(message.message_text, bot)}
                 <time dateTime={message.sent_at} title={sent.toLocaleString('ru-RU')}>{time.format(sent)}</time>
               </div>
             </article>
