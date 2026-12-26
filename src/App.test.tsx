@@ -98,6 +98,38 @@ it('отбрасывает поздний ответ предыдущего ди
   expect(screen.getByText('Текст 7')).toBeTruthy()
 })
 
+it.each([
+  ['повтор id сообщения', [message(1), message(1, other)]],
+  ['нарушение порядка сообщений при одинаковом времени', [message(2), message(1)]],
+  ['нарушение хронологии', [message(1), { ...message(2), sent_at: '2026-12-21T12:30:00Z' }]],
+  ['дата без времени', [{ ...message(1), sent_at: '2026-12-22' }]],
+  ['локальное время', [{ ...message(1), sent_at: '2026-12-22T12:30:00' }]],
+  ['ненулевое смещение', [{ ...message(1), sent_at: '2026-12-22T12:30:00+03:00' }]],
+  ['несуществующая дата', [{ ...message(1), sent_at: '2026-02-29T12:30:00Z' }]],
+  ['username с префиксом', [{ ...message(1), username: '@anna' }]],
+  ['слишком длинное имя', [{ ...message(1), display_name: 'я'.repeat(101) }]],
+] as const)('показывает ошибку истории при нарушении контракта — %s', async (_, messages) => {
+  respond({ 'get-dialogs': dialogs, 'get-messages?page=1': historyPage(1, messages.length, [...messages]) })
+  render(<App />)
+  expect(await within(screen.getByRole('main')).findByRole('alert')).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Анна/ })).toBeTruthy()
+})
+
+it.each([
+  ['повтор chat_id', { ...other, chat_id: person.chat_id, last_message: message(11) }],
+  ['повтор id последнего сообщения', { ...other, last_message: message(12, other) }],
+  ['нарушение порядка диалогов', { ...other, last_message: message(13, other) }],
+  ['неверное время последнего сообщения', { ...other, last_message: { ...message(11, other), sent_at: '12/22/2026' } }],
+] as const)('показывает ошибку списка при нарушении контракта — %s', async (_, invalid) => {
+  respond({
+    'get-dialogs': { dialogs: [dialogs.dialogs[0], invalid] },
+    'get-messages?page=1': historyPage(1, 1, [message(1)]),
+  })
+  render(<App />)
+  expect(await within(screen.getByRole('complementary')).findByRole('alert')).toBeTruthy()
+  expect(screen.getByText('Текст 1')).toBeTruthy()
+})
+
 it('сохраняет список при некорректном JSON истории', async () => {
   respond({ 'get-dialogs': dialogs, 'get-messages?page=1': historyPage(1, 1, [{ role: 'bad' }]) })
   render(<App />)
