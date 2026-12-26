@@ -31,6 +31,12 @@ function selectedId() {
     ? Number(raw) : null
 }
 
+function dialogUrl(id: number | null) {
+  const url = new URL(location.href)
+  url.search = id === null ? '' : '?chat_id=' + id
+  return url
+}
+
 export function useHistory() {
   const [chatId, setChatId] = useState(selectedId)
   const [page, setPage] = useState(1)
@@ -38,17 +44,19 @@ export function useHistory() {
 
   useEffect(() => {
     function navigate() {
-      setChatId(selectedId())
+      const id = selectedId()
+      const url = dialogUrl(id)
+      if (url.href !== location.href) window.history.replaceState(window.history.state, '', url)
+      setChatId(id)
       setPage(1)
     }
+    navigate()
     window.addEventListener('popstate', navigate)
     return () => window.removeEventListener('popstate', navigate)
   }, [])
 
   function select(id: number | null) {
-    const url = new URL(location.href)
-    if (id === null) url.searchParams.delete('chat_id')
-    else url.searchParams.set('chat_id', String(id))
+    const url = dialogUrl(id)
     if (url.href !== location.href) window.history.pushState(null, '', url)
     setChatId(id)
     setPage(1)

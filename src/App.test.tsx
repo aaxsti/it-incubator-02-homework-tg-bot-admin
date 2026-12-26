@@ -40,6 +40,7 @@ it('показывает ошибку без адреса API и не отпра
 })
 
 it('показывает общую ленту в порядке API и сохраняет диалог при переходе на старые страницы', async () => {
+  window.history.replaceState(null, '', '/?page=3&extra=1')
   respond({
     'get-dialogs': dialogs,
     'get-messages?page=1': historyPage(1, 12, [message(8), message(9), message(10), message(11, other), message(12, person, 'assistant')]),
@@ -49,6 +50,7 @@ it('показывает общую ленту в порядке API и сохр
   render(<App />)
   const feed = within(screen.getByRole('main'))
   await feed.findByText('Текст 12')
+  expect(location.search).toBe('')
   expect(feed.getAllByText(/^Текст/).map(el => el.textContent)).toEqual(['Текст 8', 'Текст 9', 'Текст 10', 'Текст 11', 'Текст 12'])
   expect(feed.getByText(/Бот.*Анна/)).toBeTruthy()
   fireEvent.click(await screen.findByRole('button', { name: /Анна/ }))
@@ -62,7 +64,7 @@ it('показывает общую ленту в порядке API и сохр
 })
 
 it('открывает ссылку на диалог, исправляет вышедшую за пределы страницу и обрабатывает Назад', async () => {
-  window.history.replaceState(null, '', '/?chat_id=81')
+  window.history.replaceState(null, '', '/?chat_id=81&page=2')
   let total = 6
   respond({
     'get-dialogs': dialogs,
@@ -73,6 +75,7 @@ it('открывает ссылку на диалог, исправляет вы
   })
   render(<App />)
   await screen.findByText('Страница 1 из 2')
+  expect(location.search).toBe('?chat_id=81')
   total = 1
   fireEvent.click(screen.getByRole('button', { name: 'К более старым' }))
   await screen.findByText('Страница 1 из 1')
