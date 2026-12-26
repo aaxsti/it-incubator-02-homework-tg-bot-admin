@@ -1,6 +1,6 @@
 import type { Dialog } from './api'
-import { Avatar, dialogName, timestamp } from './History'
-import { Icon } from './Icon'
+import { Avatar, dialogName, timestamp } from './history'
+import { Icon } from './icon'
 
 export function Sidebar({ dialogs, selected, onSelect, onClose }: {
   dialogs?: Dialog[]

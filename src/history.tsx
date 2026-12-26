@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import type { Contact, HistoryPage } from './api'
-import { Icon } from './Icon'
+import { Icon } from './icon'
 
 const time = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' })
 const date = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })

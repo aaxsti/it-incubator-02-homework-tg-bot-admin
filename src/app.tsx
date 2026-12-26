@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { History, dialogName } from './History'
-import { Sidebar } from './Sidebar'
-import { Icon } from './Icon'
-import { useHistory } from './useHistory'
+import { History, dialogName } from './history'
+import { Sidebar } from './sidebar'
+import { Icon } from './icon'
+import { useHistory } from './use-history'
 
 function Failure({ retry }: { retry: () => void }) {
   return <div className="notice" role="alert">

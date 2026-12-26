@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { App } from './App'
+import { App } from './app'
 import type { Contact } from './api'
 
 const person = { chat_id: 42, display_name: 'Анна', username: 'anna' }
