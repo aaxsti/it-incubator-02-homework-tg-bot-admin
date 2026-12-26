@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: telegram-history-admin
+    runtime: static
+    branch: week4
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - src/**/*
+        - public/**/*
+        - index.html
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+        - tsconfig.json
+        - vite.config.ts
+      ignoredPaths:
+        - "**/*.md"
+        - "**/*.mdx"
+        - "src/**/*.test.*"
+        - "src/**/*.spec.*"
+        - "src/**/__tests__/**"
+    buildCommand: corepack pnpm install --frozen-lockfile && corepack pnpm build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.3"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: VITE_API_BASE_URL
+        sync: false
