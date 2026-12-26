@@ -1,0 +1,46 @@
+@startuml 03-component
+!include <C4/C4_Component>
+
+title Админка истории Telegram-бота — компоненты (C4, уровень 3)
+
+Person(owner, "Владелец бота", "Просматривает переписку с ботом")
+
+Container_Boundary(admin, "Админка истории чатов · React 19 в браузере") {
+    Component(app, "Экран истории · App", "App.tsx", "Управляет мобильной панелью, показывает загрузку и ошибки каждой панели, обрабатывает обновление и повтор")
+    Component(sidebar, "Список диалогов · Sidebar", "Sidebar.tsx", "Показывает последние сообщения и выделяет выбранный диалог")
+    Component(history, "Лента сообщений · History", "History.tsx", "Показывает все чаты или один диалог, группирует сообщения по дням и выводит пагинацию")
+    Component(ui, "Общие элементы интерфейса", "History.tsx · Icon.tsx", "Аватары, значки, имена собеседников и локальное время")
+
+    Component(state, "Состояние экрана · useHistory", "useHistory.ts · React useState", "Хранит chatId, страницу и счётчик обновлений. При смене фильтра или обновлении возвращается на первую страницу")
+    Component(requests, "Состояние запросов · useRequest", "useHistory.ts · useEffect / AbortController", "Два независимых запроса. Каждый хранит в памяти только последний результат и отменяет устаревшую загрузку")
+    Component(api, "Клиент API", "api.ts · TypeScript / fetch", "Формирует URL из VITE_API_BASE_URL и параметров. Проверяет HTTP-статус, структуру JSON и пагинацию")
+}
+
+Container(dialogs, "get-dialogs", "Supabase Edge Function", "Возвращает диалоги с последним сообщением каждого чата")
+Container(messages, "get-messages", "Supabase Edge Function", "Возвращает до пяти сообщений и данные о страницах")
+
+Rel(owner, app, "Выбирает диалог, листает и обновляет историю")
+Rel_D(app, sidebar, "Передаёт диалоги, фильтр,\nonSelect и onClose")
+Rel_D(app, history, "Передаёт сообщения,\nпагинацию и onPage")
+Rel_D(sidebar, ui, "Оформляет строки списка")
+Rel_D(history, ui, "Оформляет сообщения")
+
+Rel_R(app, state, "Читает данные и статусы\nВызывает select, setPage, refresh")
+Rel_D(state, requests, "Запрашивает диалоги и страницу сообщений\nОбновляет оба запроса по refresh")
+Rel_D(requests, api, "Вызывает getDialogs и getMessages\nПередаёт AbortSignal")
+Rel_D(api, dialogs, "GET /get-dialogs", "HTTPS / JSON")
+Rel_D(api, messages, "GET /get-messages\npage и необязательный chat_id", "HTTPS / JSON")
+
+note right of state
+  В URL хранится только фильтр chat_id.
+  Хук читает его при открытии и по popstate,
+  а при выборе диалога вызывает pushState.
+end note
+
+note right of requests
+  Список диалогов сохраняется при смене чата
+  или страницы. Кеша прошлых страниц нет.
+  При возврате сообщения загружаются заново.
+end note
+
+@enduml
