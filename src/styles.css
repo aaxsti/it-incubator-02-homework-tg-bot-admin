@@ -113,7 +113,14 @@ small {
   background-image: radial-gradient(#dfe7f3 .8px, transparent .9px);
   background-size: 18px 18px;
 }
-.thread { max-width: 1080px; margin: auto; padding: 24px clamp(20px, 3vw, 48px) 32px; }
+.feed { display: flex; flex-direction: column-reverse; }
+.thread {
+  flex: none;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto auto;
+  padding: 24px clamp(20px, 3vw, 48px) 32px;
+}
 .day {
   display: flex;
   width: fit-content;
